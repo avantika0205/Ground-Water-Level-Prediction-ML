@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ground Water Level Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">MACHINE LEARNING PROJECT</div>
+      <h1>Ground Water Level Prediction</h1>
+      <p>Estimate groundwater depth from weather and soil inputs.</p>
+    </header>
+
+    <section class="notice">
+      <strong>Demo only:</strong> This model uses synthetic sample data. Predictions are for learning
+      and are not suitable for real-world water decisions.
+    </section>
+
+    <section class="card">
+      <h2>Enter the details</h2>
+      <form method="POST">
+        <label for="rainfall">Rainfall (mm)</label>
+        <input id="rainfall" name="rainfall" type="number" min="0" step="any" placeholder="e.g. 80" required>
+
+        <label for="temperature">Temperature (°C)</label>
+        <input id="temperature" name="temperature" type="number" min="0" max="60" step="any" placeholder="e.g. 29" required>
+
+        <label for="previous_depth">Previous groundwater depth (m)</label>
+        <input id="previous_depth" name="previous_depth" type="number" min="0" max="500" step="any" placeholder="e.g. 12" required>
+
+        <label for="soil_type">Soil type</label>
+        <select id="soil_type" name="soil_type" required>
+          <option value="Loam">Loam</option>
+          <option value="Clay">Clay</option>
+          <option value="Sand">Sand</option>
+          <option value="Silt">Silt</option>
+        </select>
+
+        <button type="submit">Predict groundwater depth</button>
+      </form>
+
+      {% if prediction is not none %}
+      <div class="result">
+        <span>Estimated groundwater depth</span>
+        <strong>{{ prediction }} m</strong>
+        <small>Illustrative model output, not a measured value.</small>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+    </section>
+
+    <footer>Academic project • Python • Pandas • Scikit-learn • Flask</footer>
+  </main>
+</body>
+</html>
